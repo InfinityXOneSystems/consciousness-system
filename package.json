@@ -1,0 +1,12 @@
+{
+  "name": "@infinityxone/vision-cortex-update",
+  "version": "1.0.0",
+  "description": "Vision Cortex Update - 5 minds with LLM integration for merge with existing repo",
+  "main": "src/index.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/InfinityXOneSystems/vision-cortex-update.git"
+  },
+  "author": "Infinity X One Systems",
+  "license": "MIT"
+}
