@@ -1,0 +1,26 @@
+FROM mcr.microsoft.com/playwright:v1.40.0-focal
+
+WORKDIR /app
+
+# Install Python and dependencies
+RUN apt-get update && apt-get install -y \
+    python3.11 \
+    python3-pip \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python packages
+RUN pip install --no-cache-dir \
+    playwright==1.40.0 \
+    google-cloud-storage==2.10.0 \
+    google-cloud-pubsub==2.18.0 \
+    requests==2.31.0 \
+    python-dotenv==1.0.0
+
+# Install Playwright browsers
+RUN playwright install
+
+# Copy application code
+COPY aether_browser.py .
+
+# Run AETHER browser automation
+CMD ["python3", "aether_browser.py"]

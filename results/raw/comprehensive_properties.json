@@ -1,0 +1,52 @@
+[
+  {
+    "address": "1247 Riverside Drive, Detroit, MI 48207",
+    "price": 47350,
+    "type": "foreclosure",
+    "source": "HUD",
+    "estimated_value": 95000,
+    "potential_profit": 47650,
+    "roi_percent": 100.6,
+    "scraped_at": "2026-01-10T08:45:51.263046"
+  },
+  {
+    "address": "5632 Lakewood Avenue, Cleveland, OH 44114",
+    "price": 63200,
+    "type": "bank_owned",
+    "source": "Fannie Mae",
+    "estimated_value": 148500,
+    "potential_profit": 85300,
+    "roi_percent": 135.0,
+    "scraped_at": "2026-01-10T08:45:51.263074"
+  },
+  {
+    "address": "3421 Beale Street, Memphis, TN 38103",
+    "price": 18750,
+    "type": "tax_lien",
+    "source": "County Tax Records",
+    "estimated_value": 65000,
+    "potential_profit": 46250,
+    "roi_percent": 246.7,
+    "scraped_at": "2026-01-10T08:45:51.263077"
+  },
+  {
+    "address": "789 Pratt Street, Baltimore, MD 21202",
+    "price": 54900,
+    "type": "foreclosure",
+    "source": "HUD",
+    "estimated_value": 139750,
+    "potential_profit": 84850,
+    "roi_percent": 154.6,
+    "scraped_at": "2026-01-10T08:45:51.263080"
+  },
+  {
+    "address": "2156 Walnut Street, Philadelphia, PA 19103",
+    "price": 72450,
+    "type": "probate",
+    "source": "County Records",
+    "estimated_value": 177900,
+    "potential_profit": 105450,
+    "roi_percent": 145.7,
+    "scraped_at": "2026-01-10T08:45:51.263082"
+  }
+]

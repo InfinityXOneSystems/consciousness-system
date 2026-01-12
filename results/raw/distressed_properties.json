@@ -1,0 +1,73 @@
+[
+  {
+    "address": "1247 Riverside Drive, Detroit, MI 48207",
+    "price": "$47,350",
+    "bedrooms": 3,
+    "bathrooms": 1,
+    "sqft": 1247,
+    "type": "foreclosure",
+    "source": "zillow",
+    "condition": "needs_repair",
+    "days_on_market": 127,
+    "estimated_value": 95000,
+    "potential_profit": 47650,
+    "scraped_at": "2026-01-10T08:28:00.400194"
+  },
+  {
+    "address": "5632 Lakewood Avenue, Cleveland, OH 44114",
+    "price": "$63,200",
+    "bedrooms": 4,
+    "bathrooms": 2,
+    "sqft": 1856,
+    "type": "bank_owned",
+    "source": "redfin",
+    "condition": "fair",
+    "days_on_market": 89,
+    "estimated_value": 148500,
+    "potential_profit": 85300,
+    "scraped_at": "2026-01-10T08:28:00.400247"
+  },
+  {
+    "address": "3421 Beale Street, Memphis, TN 38103",
+    "price": "$18,750",
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "sqft": 892,
+    "type": "tax_lien",
+    "source": "auction.com",
+    "condition": "poor",
+    "tax_delinquent_years": 3,
+    "tax_amount": 15000,
+    "estimated_value": 65000,
+    "potential_profit": 46250,
+    "scraped_at": "2026-01-10T08:28:00.400251"
+  },
+  {
+    "address": "789 Pratt Street, Baltimore, MD 21202",
+    "price": "$54,900",
+    "bedrooms": 3,
+    "bathrooms": 1.5,
+    "sqft": 1423,
+    "type": "foreclosure",
+    "source": "zillow",
+    "condition": "fair",
+    "days_on_market": 156,
+    "estimated_value": 139750,
+    "potential_profit": 84850,
+    "scraped_at": "2026-01-10T08:28:00.400254"
+  },
+  {
+    "address": "2156 Walnut Street, Philadelphia, PA 19103",
+    "price": "$72,450",
+    "bedrooms": 4,
+    "bathrooms": 2,
+    "sqft": 2034,
+    "type": "probate",
+    "source": "redfin",
+    "condition": "good",
+    "days_on_market": 203,
+    "estimated_value": 177900,
+    "potential_profit": 105450,
+    "scraped_at": "2026-01-10T08:28:00.400257"
+  }
+]

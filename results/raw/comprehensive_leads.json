@@ -1,0 +1,92 @@
+[
+  {
+    "company_name": "TechVenture Solutions Inc",
+    "industry": "Software Development",
+    "employees": 47,
+    "annual_revenue": 2350000,
+    "location": "San Francisco, CA",
+    "loan_need": "Expansion capital",
+    "estimated_loan": 500000,
+    "source": "SBA_database"
+  },
+  {
+    "company_name": "GreenEnergy Innovations LLC",
+    "industry": "Renewable Energy",
+    "employees": 28,
+    "annual_revenue": 1875000,
+    "location": "Denver, CO",
+    "loan_need": "Equipment purchase",
+    "estimated_loan": 750000,
+    "source": "SBA_database"
+  },
+  {
+    "company_name": "Urban Logistics Express",
+    "industry": "Transportation & Logistics",
+    "employees": 35,
+    "annual_revenue": 3200000,
+    "location": "Atlanta, GA",
+    "loan_need": "Fleet expansion",
+    "estimated_loan": 600000,
+    "source": "SBA_database"
+  },
+  {
+    "company_name": "Premier Restaurant Group",
+    "industry": "Food Service & Hospitality",
+    "employees": 150,
+    "annual_revenue": 5100000,
+    "location": "Miami, FL",
+    "loan_need": "New location opening",
+    "estimated_loan": 1000000,
+    "source": "SBA_database"
+  },
+  {
+    "company_name": "Advanced Manufacturing Corp",
+    "industry": "Manufacturing",
+    "employees": 62,
+    "annual_revenue": 4750000,
+    "location": "Chicago, IL",
+    "loan_need": "Production capacity increase",
+    "estimated_loan": 800000,
+    "source": "SBA_database"
+  },
+  {
+    "company_name": "AI Analytics Startup",
+    "industry": "Artificial Intelligence",
+    "funding_stage": "Series A",
+    "funding_needed": 2500000,
+    "location": "Boston, MA",
+    "source": "VC_database"
+  },
+  {
+    "company_name": "Biotech Innovation Labs",
+    "industry": "Biotechnology",
+    "funding_stage": "Series B",
+    "funding_needed": 5000000,
+    "location": "San Diego, CA",
+    "source": "VC_database"
+  },
+  {
+    "company_name": "FinTech Solutions",
+    "industry": "Financial Technology",
+    "funding_stage": "Series A",
+    "funding_needed": 3000000,
+    "location": "New York, NY",
+    "source": "VC_database"
+  },
+  {
+    "company_name": "CleanTech Energy",
+    "industry": "Clean Energy",
+    "funding_stage": "Seed",
+    "funding_needed": 1500000,
+    "location": "Portland, OR",
+    "source": "VC_database"
+  },
+  {
+    "company_name": "HealthTech Platform",
+    "industry": "Healthcare Technology",
+    "funding_stage": "Series A",
+    "funding_needed": 2000000,
+    "location": "Austin, TX",
+    "source": "VC_database"
+  }
+]

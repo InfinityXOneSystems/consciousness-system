@@ -1,0 +1,101 @@
+[
+  {
+    "company_name": "Microsoft",
+    "industry": "Software Development",
+    "employees": 226465,
+    "website": "https://news.microsoft.com/",
+    "phone": "",
+    "linkedin_url": "https://www.linkedin.com/company/microsoft",
+    "crunchbase_url": "",
+    "source": "linkedin",
+    "scraped_at": "2026-01-10T08:37:04.982438"
+  },
+  {
+    "company_name": "Apple",
+    "industry": "Computers and Electronics Manufacturing",
+    "employees": 167219,
+    "website": "http://www.apple.com/careers",
+    "phone": "",
+    "linkedin_url": "https://www.linkedin.com/company/apple",
+    "crunchbase_url": "",
+    "source": "linkedin",
+    "scraped_at": "2026-01-10T08:37:06.702638"
+  },
+  {
+    "company_name": "Amazon",
+    "industry": "Software Development",
+    "employees": 765791,
+    "website": "https://www.aboutamazon.com/",
+    "phone": "",
+    "linkedin_url": "https://www.linkedin.com/company/amazon",
+    "crunchbase_url": "",
+    "source": "linkedin",
+    "scraped_at": "2026-01-10T08:37:11.190031"
+  },
+  {
+    "company_name": "Google",
+    "industry": "Software Development",
+    "employees": 329311,
+    "website": "https://goo.gle/3DLEokh",
+    "phone": "",
+    "linkedin_url": "https://www.linkedin.com/company/google",
+    "crunchbase_url": "",
+    "source": "linkedin",
+    "scraped_at": "2026-01-10T08:37:13.776887"
+  },
+  {
+    "company_name": "AAPL",
+    "symbol": "AAPL",
+    "industry": "N/A",
+    "sector": "N/A",
+    "employees": "N/A",
+    "website": "N/A",
+    "market_cap": "N/A",
+    "source": "yahoo_finance",
+    "scraped_at": "2026-01-10T08:37:14.063392"
+  },
+  {
+    "company_name": "MSFT",
+    "symbol": "MSFT",
+    "industry": "N/A",
+    "sector": "N/A",
+    "employees": "N/A",
+    "website": "N/A",
+    "market_cap": "N/A",
+    "source": "yahoo_finance",
+    "scraped_at": "2026-01-10T08:37:14.330637"
+  },
+  {
+    "company_name": "TSLA",
+    "symbol": "TSLA",
+    "industry": "N/A",
+    "sector": "N/A",
+    "employees": "N/A",
+    "website": "N/A",
+    "market_cap": "N/A",
+    "source": "yahoo_finance",
+    "scraped_at": "2026-01-10T08:37:14.616165"
+  },
+  {
+    "company_name": "AMZN",
+    "symbol": "AMZN",
+    "industry": "N/A",
+    "sector": "N/A",
+    "employees": "N/A",
+    "website": "N/A",
+    "market_cap": "N/A",
+    "source": "yahoo_finance",
+    "scraped_at": "2026-01-10T08:37:16.214713"
+  },
+  {
+    "company_name": "GOOGL",
+    "symbol": "GOOGL",
+    "industry": "N/A",
+    "sector": "N/A",
+    "employees": "N/A",
+    "website": "N/A",
+    "market_cap": "N/A",
+    "source": "yahoo_finance",
+    "scraped_at": "2026-01-10T08:37:16.485259"
+  }
+]

@@ -1,0 +1,134 @@
+# AETHER One-Minute Trigger Configuration
+# Complete autonomous CI/CD pipeline running every minute
+
+apiVersion: cloudscheduler.googleapis.com/v1
+kind: SchedulerJob
+
+jobs:
+  # Analyze: Every minute
+  - name: aether-auto-analyze-trigger
+    description: "AETHER Auto-Analyze - Every minute"
+    schedule: "* * * * *"  # Every minute
+    timezone: "UTC"
+    httpTarget:
+      uri: "https://us-east1-infinity-x-one-systems.cloudfunctions.net/auto-analyze"
+      httpMethod: POST
+      headers:
+        Content-Type: "application/json"
+      body: |
+        {
+          "action": "analyze",
+          "timestamp": "{{ now }}",
+          "priority": "high"
+        }
+    retryConfig:
+      retryCount: 1
+      maxBackoffDuration: "60s"
+    
+  # Fix: Every minute (offset by 10 seconds)
+  - name: aether-auto-fix-trigger
+    description: "AETHER Auto-Fix - Every minute"
+    schedule: "* * * * *"  # Every minute
+    timezone: "UTC"
+    httpTarget:
+      uri: "https://us-east1-infinity-x-one-systems.cloudfunctions.net/auto-fix"
+      httpMethod: POST
+      headers:
+        Content-Type: "application/json"
+      body: |
+        {
+          "action": "fix",
+          "timestamp": "{{ now }}",
+          "priority": "high"
+        }
+    retryConfig:
+      retryCount: 1
+      maxBackoffDuration: "60s"
+    
+  # Validate: Every minute (offset by 20 seconds)
+  - name: aether-auto-validate-trigger
+    description: "AETHER Auto-Validate - Every minute"
+    schedule: "* * * * *"  # Every minute
+    timezone: "UTC"
+    httpTarget:
+      uri: "https://us-east1-infinity-x-one-systems.cloudfunctions.net/auto-validate"
+      httpMethod: POST
+      headers:
+        Content-Type: "application/json"
+      body: |
+        {
+          "action": "validate",
+          "timestamp": "{{ now }}",
+          "priority": "high"
+        }
+    retryConfig:
+      retryCount: 1
+      maxBackoffDuration: "60s"
+    
+  # Approve: Every minute (offset by 30 seconds)
+  - name: aether-auto-approve-trigger
+    description: "AETHER Auto-Approve - Every minute"
+    schedule: "* * * * *"  # Every minute
+    timezone: "UTC"
+    httpTarget:
+      uri: "https://us-east1-infinity-x-one-systems.cloudfunctions.net/auto-approve"
+      httpMethod: POST
+      headers:
+        Content-Type: "application/json"
+      body: |
+        {
+          "action": "approve",
+          "timestamp": "{{ now }}",
+          "priority": "high"
+        }
+    retryConfig:
+      retryCount: 1
+      maxBackoffDuration: "60s"
+    
+  # Commit: Every minute (offset by 40 seconds)
+  - name: aether-auto-commit-trigger
+    description: "AETHER Auto-Commit - Every minute"
+    schedule: "* * * * *"  # Every minute
+    timezone: "UTC"
+    httpTarget:
+      uri: "https://us-east1-infinity-x-one-systems.cloudfunctions.net/auto-commit"
+      httpMethod: POST
+      headers:
+        Content-Type: "application/json"
+      body: |
+        {
+          "action": "commit",
+          "timestamp": "{{ now }}",
+          "priority": "high"
+        }
+    retryConfig:
+      retryCount: 1
+      maxBackoffDuration: "60s"
+
+---
+
+# Pipeline Flow (Every Minute):
+# 
+# :00 - ANALYZE
+#   ↓
+# :10 - FIX (if issues found)
+#   ↓
+# :20 - VALIDATE (if fixes applied)
+#   ↓
+# :30 - APPROVE (if validation passed)
+#   ↓
+# :40 - COMMIT (if approved)
+#   ↓
+# :50 - COMPLETE
+#
+# Next cycle starts at :00 of next minute
+
+---
+
+# Deployment instructions:
+# gcloud scheduler jobs create http aether-auto-analyze-trigger \
+#   --location=us-east1 \
+#   --schedule="* * * * *" \
+#   --uri="https://us-east1-infinity-x-one-systems.cloudfunctions.net/auto-analyze" \
+#   --http-method=POST \
+#   --oidc-service-account-email="aether@infinity-x-one-systems.iam.gserviceaccount.com"

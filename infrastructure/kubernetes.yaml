@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aether-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: aether
+  template:
+    metadata:
+      labels:
+        app: aether
+    spec:
+      containers:
+      - name: aether-api
+        image: gcr.io/infinity-x-one-systems/aether-api:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: GCP_PROJECT_ID
+          value: "infinity-x-one-systems"
+        - name: AETHER_ENABLED
+          value: "true"
+        resources:
+          requests:
+            memory: "2Gi"
+            cpu: "2"
+          limits:
+            memory: "4Gi"
+            cpu: "4"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: aether-api-service
+spec:
+  selector:
+    app: aether
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 8000
+  type: LoadBalancer

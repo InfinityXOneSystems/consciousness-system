@@ -1,0 +1,8 @@
+{
+  "total": 1000,
+  "completed": 1000,
+  "failed": 0,
+  "total_time": 0.020395517349243164,
+  "processes_per_second": 49030.38167046584,
+  "status": "SUCCESS"
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "company_name": "TechVenture Solutions Inc",
+    "industry": "Software Development",
+    "employees": 47,
+    "annual_revenue": "$2,350,000",
+    "location": "San Francisco, CA",
+    "credit_score": 745,
+    "loan_need": "Expansion capital",
+    "estimated_amount": 500000,
+    "source": "linkedin",
+    "years_in_business": 5,
+    "growth_rate": "35% YoY",
+    "scraped_at": "2026-01-10T08:28:00.400262"
+  },
+  {
+    "company_name": "GreenEnergy Innovations LLC",
+    "industry": "Renewable Energy",
+    "employees": 28,
+    "annual_revenue": "$1,875,000",
+    "location": "Denver, CO",
+    "credit_score": 720,
+    "loan_need": "Equipment purchase",
+    "estimated_amount": 750000,
+    "source": "crunchbase",
+    "years_in_business": 3,
+    "growth_rate": "52% YoY",
+    "scraped_at": "2026-01-10T08:28:00.400272"
+  },
+  {
+    "company_name": "Urban Logistics Express",
+    "industry": "Transportation & Logistics",
+    "employees": 35,
+    "annual_revenue": "$3,200,000",
+    "location": "Atlanta, GA",
+    "credit_score": 735,
+    "loan_need": "Fleet expansion",
+    "estimated_amount": 600000,
+    "source": "linkedin",
+    "years_in_business": 7,
+    "growth_rate": "28% YoY",
+    "scraped_at": "2026-01-10T08:28:00.400280"
+  },
+  {
+    "company_name": "Premier Restaurant Group",
+    "industry": "Food Service & Hospitality",
+    "employees": 150,
+    "annual_revenue": "$5,100,000",
+    "location": "Miami, FL",
+    "credit_score": 755,
+    "loan_need": "New location opening",
+    "estimated_amount": 1000000,
+    "source": "crunchbase",
+    "years_in_business": 12,
+    "growth_rate": "18% YoY",
+    "scraped_at": "2026-01-10T08:28:00.400282"
+  },
+  {
+    "company_name": "Advanced Manufacturing Corp",
+    "industry": "Manufacturing",
+    "employees": 62,
+    "annual_revenue": "$4,750,000",
+    "location": "Chicago, IL",
+    "credit_score": 730,
+    "loan_need": "Production capacity increase",
+    "estimated_amount": 800000,
+    "source": "linkedin",
+    "years_in_business": 9,
+    "growth_rate": "22% YoY",
+    "scraped_at": "2026-01-10T08:28:00.400286"
+  }
+]

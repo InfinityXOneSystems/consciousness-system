@@ -1,0 +1,90 @@
+# AETHER Pub/Sub Configuration
+# Event-driven architecture for autonomous operation
+
+topics:
+  - name: aether-sync-trigger
+    description: "Triggers sync cycle between home and cloud"
+    messageRetentionDuration: "604800s"  # 7 days
+    
+  - name: aether-memory-update
+    description: "Triggers memory bank updates"
+    messageRetentionDuration: "604800s"
+    
+  - name: aether-health-check
+    description: "Triggers health verification"
+    messageRetentionDuration: "86400s"  # 1 day
+    
+  - name: aether-decision-trigger
+    description: "Triggers autonomous decision-making"
+    messageRetentionDuration: "604800s"
+    
+  - name: aether-backup-trigger
+    description: "Triggers memory backup"
+    messageRetentionDuration: "604800s"
+    
+  - name: aether-deployment-trigger
+    description: "Triggers deployment checks"
+    messageRetentionDuration: "604800s"
+    
+  - name: aether-alerts
+    description: "System alerts and notifications"
+    messageRetentionDuration: "2592000s"  # 30 days
+    
+  - name: aether-events
+    description: "General event stream"
+    messageRetentionDuration: "2592000s"
+
+subscriptions:
+  - name: aether-sync-subscription
+    topic: aether-sync-trigger
+    pushEndpoint: "https://us-east1-infinity-x-one-systems.cloudfunctions.net/aether-sync-handler"
+    ackDeadlineSeconds: 300
+    retentionDuration: "604800s"
+    
+  - name: aether-memory-subscription
+    topic: aether-memory-update
+    pushEndpoint: "https://us-east1-infinity-x-one-systems.cloudfunctions.net/aether-memory-handler"
+    ackDeadlineSeconds: 300
+    retentionDuration: "604800s"
+    
+  - name: aether-health-subscription
+    topic: aether-health-check
+    pushEndpoint: "https://us-east1-infinity-x-one-systems.cloudfunctions.net/aether-health-handler"
+    ackDeadlineSeconds: 60
+    retentionDuration: "86400s"
+    
+  - name: aether-decision-subscription
+    topic: aether-decision-trigger
+    pushEndpoint: "https://us-east1-infinity-x-one-systems.cloudfunctions.net/aether-decision-handler"
+    ackDeadlineSeconds: 600
+    retentionDuration: "604800s"
+    
+  - name: aether-backup-subscription
+    topic: aether-backup-trigger
+    pushEndpoint: "https://us-east1-infinity-x-one-systems.cloudfunctions.net/aether-backup-handler"
+    ackDeadlineSeconds: 900
+    retentionDuration: "604800s"
+    
+  - name: aether-alerts-subscription
+    topic: aether-alerts
+    pushEndpoint: "https://us-east1-infinity-x-one-systems.cloudfunctions.net/aether-alert-handler"
+    ackDeadlineSeconds: 60
+    retentionDuration: "2592000s"
+
+---
+
+# Deployment instructions:
+# Create topics:
+# gcloud pubsub topics create aether-sync-trigger
+# gcloud pubsub topics create aether-memory-update
+# gcloud pubsub topics create aether-health-check
+# gcloud pubsub topics create aether-decision-trigger
+# gcloud pubsub topics create aether-backup-trigger
+# gcloud pubsub topics create aether-deployment-trigger
+# gcloud pubsub topics create aether-alerts
+# gcloud pubsub topics create aether-events
+
+# Create subscriptions:
+# gcloud pubsub subscriptions create aether-sync-subscription \
+#   --topic=aether-sync-trigger \
+#   --push-endpoint=https://us-east1-infinity-x-one-systems.cloudfunctions.net/aether-sync-handler

@@ -1,0 +1,135 @@
+# AETHER Cloud Scheduler Configuration
+# Autonomous operation loops - runs 24/7 without human intervention
+
+apiVersion: cloudscheduler.googleapis.com/v1
+kind: SchedulerJob
+
+jobs:
+  # Sync Loop: Every 5 minutes
+  - name: aether-sync-loop
+    description: "AETHER Home-to-Cloud-to-Home Sync Cycle"
+    schedule: "*/5 * * * *"  # Every 5 minutes
+    timezone: "UTC"
+    httpTarget:
+      uri: "https://us-east1-infinity-x-one-systems.cloudfunctions.net/aether-sync-trigger"
+      httpMethod: POST
+      headers:
+        Content-Type: "application/json"
+      body: |
+        {
+          "action": "sync",
+          "timestamp": "{{ now }}",
+          "priority": "normal"
+        }
+    retryConfig:
+      retryCount: 3
+      maxBackoffDuration: "3600s"
+    
+  # Memory Bank Update: Every 10 minutes
+  - name: aether-memory-update
+    description: "AETHER Memory Bank Persistence Update"
+    schedule: "*/10 * * * *"  # Every 10 minutes
+    timezone: "UTC"
+    httpTarget:
+      uri: "https://us-east1-infinity-x-one-systems.cloudfunctions.net/aether-memory-update"
+      httpMethod: POST
+      headers:
+        Content-Type: "application/json"
+      body: |
+        {
+          "action": "memory_update",
+          "timestamp": "{{ now }}",
+          "priority": "normal"
+        }
+    retryConfig:
+      retryCount: 2
+      maxBackoffDuration: "1800s"
+    
+  # Health Check: Every 15 minutes
+  - name: aether-health-check
+    description: "AETHER System Health Verification"
+    schedule: "*/15 * * * *"  # Every 15 minutes
+    timezone: "UTC"
+    httpTarget:
+      uri: "https://us-east1-infinity-x-one-systems.cloudfunctions.net/aether-health-check"
+      httpMethod: POST
+      headers:
+        Content-Type: "application/json"
+      body: |
+        {
+          "action": "health_check",
+          "timestamp": "{{ now }}",
+          "priority": "high"
+        }
+    retryConfig:
+      retryCount: 1
+      maxBackoffDuration: "900s"
+    
+  # Autonomous Decision Making: Every 30 minutes
+  - name: aether-autonomous-decisions
+    description: "AETHER Autonomous Decision-Making Loop"
+    schedule: "*/30 * * * *"  # Every 30 minutes
+    timezone: "UTC"
+    httpTarget:
+      uri: "https://us-east1-infinity-x-one-systems.cloudfunctions.net/aether-decision-maker"
+      httpMethod: POST
+      headers:
+        Content-Type: "application/json"
+      body: |
+        {
+          "action": "make_decisions",
+          "timestamp": "{{ now }}",
+          "priority": "high"
+        }
+    retryConfig:
+      retryCount: 2
+      maxBackoffDuration: "1800s"
+    
+  # Daily Backup: Every day at 2 AM UTC
+  - name: aether-daily-backup
+    description: "AETHER Daily Memory Backup"
+    schedule: "0 2 * * *"  # 2 AM UTC daily
+    timezone: "UTC"
+    httpTarget:
+      uri: "https://us-east1-infinity-x-one-systems.cloudfunctions.net/aether-backup"
+      httpMethod: POST
+      headers:
+        Content-Type: "application/json"
+      body: |
+        {
+          "action": "backup",
+          "timestamp": "{{ now }}",
+          "priority": "high"
+        }
+    retryConfig:
+      retryCount: 3
+      maxBackoffDuration: "3600s"
+    
+  # Weekly Deployment Check: Every Monday at 3 AM UTC
+  - name: aether-weekly-deployment
+    description: "AETHER Weekly Deployment Verification"
+    schedule: "0 3 * * 1"  # 3 AM UTC every Monday
+    timezone: "UTC"
+    httpTarget:
+      uri: "https://us-east1-infinity-x-one-systems.cloudfunctions.net/aether-deployment-check"
+      httpMethod: POST
+      headers:
+        Content-Type: "application/json"
+      body: |
+        {
+          "action": "deployment_check",
+          "timestamp": "{{ now }}",
+          "priority": "high"
+        }
+    retryConfig:
+      retryCount: 2
+      maxBackoffDuration: "3600s"
+
+---
+
+# Deployment instructions:
+# gcloud scheduler jobs create pubsub aether-sync-loop \
+#   --location=us-east1 \
+#   --schedule="*/5 * * * *" \
+#   --topic=aether-sync-trigger \
+#   --message-body='{"action":"sync"}'
