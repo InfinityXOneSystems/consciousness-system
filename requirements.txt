@@ -123,7 +123,7 @@ protobuf==4.25.8
     #   proto-plus
 psycopg2-binary==2.9.9
     # via -r infinity-aether/requirements.in
-pyasn1==0.6.1
+pyasn1==0.6.2
     # via
     #   pyasn1-modules
     #   rsa
